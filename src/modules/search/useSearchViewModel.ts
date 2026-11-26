@@ -17,23 +17,27 @@ export function useSearchViewModel() {
       setHasSearched(false);
       setError(null);
       setLoading(false);
+      
       return;
     }
 
     setLoading(true);
 
-    setTimeout(async () => {
-      try {
-        const cities = await searchCities(text);
-        setResults(cities);
-        setError(null);
-        setHasSearched(true);
-      } catch (e) {
-        setError((e as Error).message);
-      } finally {
-        setLoading(false);
-      }
-    }, DEBOUNCE_MS);
+    
+const timeoutId = setTimeout(async () => {
+  try {
+    const cities = await searchCities(text);
+    setResults(cities);
+    setError(null);
+    setHasSearched(true);
+  } catch (e) {
+    setError((e as Error).message);
+  } finally {
+    setLoading(false);
+  }
+}, DEBOUNCE_MS);
+
+return () => clearTimeout(timeoutId);
   }, [query]);
 
   return { query, setQuery, results, loading, error, hasSearched };

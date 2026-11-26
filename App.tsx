@@ -20,11 +20,10 @@ export default function App() {
   function toggleFavorite(city: City) {
     const index = favorites.findIndex((c) => c.id === city.id);
     if (index >= 0) {
-      favorites.splice(index, 1);
+      setFavorites(favorites.filter((c) => c.id !== city.id));
     } else {
-      favorites.push(city);
+      setFavorites([...favorites, city]);
     }
-    setFavorites(favorites);
   }
 
   const showSearch = !selectedCity && tab === "search";
